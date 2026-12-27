@@ -1,5 +1,5 @@
 # Development Dockerfile with hot reload
-FROM node:24.22.1-alpine3.24
+FROM node:26.15.1-alpine3.24
 
 RUN npm install -g pnpm@11.28.6
 
