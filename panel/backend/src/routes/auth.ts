@@ -1,6 +1,6 @@
 import { type Response, Router, type Router as RouterType } from 'express';
 import config from '../config/index.js';
-import { type AuthenticatedRequest, generateToken, requireAuth } from '../middleware/auth.js';
+import { type AuthenticatedRequest, generateToken, requireAuth, revokeTokens } from '../middleware/auth.js';
 
 const router: RouterType = Router();
 const cookiePath = config.server.basePath || '/';
@@ -50,7 +50,8 @@ router.post('/login', async (req: AuthenticatedRequest, res) => {
   }
 });
 
-router.post('/logout', (_req, res) => {
+router.post('/logout', (req, res) => {
+  revokeTokens(req);
   res.clearCookie('token', { path: cookiePath });
   res.json({ success: true });
 });

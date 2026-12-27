@@ -76,6 +76,7 @@ hytale-server/
 | `services/modtale.ts`    | Modtale API client        |
 | `services/curseforge.ts` | CurseForge API client     |
 | `services/updater.ts`    | Server update tracking    |
+| `services/sessions.ts`   | Revoked session tracking  |
 | `middleware/auth.ts`     | JWT authentication        |
 | `socket/handlers.ts`     | WebSocket events          |
 

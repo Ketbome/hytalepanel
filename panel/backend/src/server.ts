@@ -7,12 +7,13 @@ import express, { type Router } from 'express';
 import { Server } from 'socket.io';
 
 import config from './config/index.js';
-import { socketAuth } from './middleware/auth.js';
+import { type AuthenticatedSocket, socketAuth } from './middleware/auth.js';
 import apiRoutes from './routes/api.js';
 import authRoutes from './routes/auth.js';
 import * as backups from './services/backups.js';
 import * as docker from './services/docker.js';
 import * as servers from './services/servers.js';
+import { onRevoke } from './services/sessions.js';
 import { setupSocketHandlers } from './socket/handlers.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -91,6 +92,10 @@ if (basePath) {
 }
 
 io.use(socketAuth);
+io.on('connection', (socket: AuthenticatedSocket) => {
+  if (socket.user?.jti) socket.join(`session:${socket.user.jti}`);
+});
+onRevoke((jti) => io.in(`session:${jti}`).disconnectSockets(true));
 setupSocketHandlers(io);
 
 async function hydrateBackupSchedulers(): Promise<void> {

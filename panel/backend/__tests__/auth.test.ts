@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
 import type { Request, Response, NextFunction } from 'express';
+import jwt from 'jsonwebtoken';
+import config from '../src/config/index.js';
 import {
   verifyToken,
   generateToken,
@@ -23,6 +25,11 @@ describe('Auth Middleware', () => {
     test('returns null for invalid tokens', () => {
       expect(verifyToken('invalid.token')).toBeNull();
       expect(verifyToken('')).toBeNull();
+    });
+
+    test('rejects signed tokens without an ID', () => {
+      const token = jwt.sign({ username: 'admin' }, config.auth.jwtSecret, { expiresIn: '1h' });
+      expect(verifyToken(token)).toBeNull();
     });
   });
 

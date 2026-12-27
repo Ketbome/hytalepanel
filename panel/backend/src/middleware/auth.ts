@@ -1,11 +1,15 @@
+import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import type { Socket } from 'socket.io';
 import config from '../config/index.js';
+import { isRevoked, revoke } from '../services/sessions.js';
 
 export interface JwtPayload {
   username: string;
   iat: number;
+  exp?: number;
+  jti?: string;
 }
 
 export interface AuthenticatedRequest extends Request {
@@ -21,7 +25,10 @@ const ANONYMOUS_USER: JwtPayload = { username: 'anonymous', iat: nowInSeconds() 
 
 export function verifyToken(token: string): JwtPayload | null {
   try {
-    return jwt.verify(token, config.auth.jwtSecret) as JwtPayload;
+    const payload = jwt.verify(token, config.auth.jwtSecret) as JwtPayload;
+    // Tokens without an ID come from older versions and cannot be revoked
+    if (!payload.jti || isRevoked(payload.jti)) return null;
+    return payload;
   } catch {
     return null;
   }
@@ -145,6 +152,17 @@ export function socketAuth(socket: AuthenticatedSocket, next: (err?: Error) => v
 
 export function generateToken(username: string): string {
   return jwt.sign({ username }, config.auth.jwtSecret, {
-    expiresIn: config.auth.tokenExpiry as jwt.SignOptions['expiresIn']
+    expiresIn: config.auth.tokenExpiry as jwt.SignOptions['expiresIn'],
+    jwtid: crypto.randomUUID()
   });
+}
+
+export function revokeTokens(req: Request): void {
+  const authHeader = req.headers.authorization;
+  const bearer = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+
+  for (const token of [req.cookies?.token, bearer]) {
+    const payload = token ? verifyToken(token) : null;
+    if (payload?.jti && payload.exp) revoke(payload.jti, payload.exp);
+  }
 }
