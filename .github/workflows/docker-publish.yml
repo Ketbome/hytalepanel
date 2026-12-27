@@ -1,0 +1,177 @@
+name: Build and Push Docker Images
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - "entrypoint.sh"
+      - "config.json"
+      - "panel/**"
+      - "DOCKERHUB_*.md"
+      - ".github/workflows/docker-publish.yml"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  REGISTRY: docker.io
+
+jobs:
+  build-server:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version from config.json
+        id: config
+        run: |
+          BASE=$(jq -r '.version' config.json)
+          TITLE=$(jq -r '.title' config.json)
+          DESCRIPTION=$(jq -r '.description' config.json)
+
+          git fetch --tags --quiet
+
+          if [[ "$BASE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            # Full x.y.z pinned in config.json: use it as-is
+            VERSION="$BASE"
+          elif [[ "$BASE" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            # major.minor in config.json: next patch is derived from existing v<base>.* tags
+            LAST_PATCH=$(git tag -l "v${BASE}.*" | sed -E "s/^v${BASE}\.([0-9]+)$/\1/" | grep -E '^[0-9]+$' | sort -n | tail -1)
+            if [ -z "$LAST_PATCH" ]; then
+              VERSION="${BASE}.0"
+            else
+              VERSION="${BASE}.$((LAST_PATCH + 1))"
+            fi
+          else
+            echo "::error::config.json version '$BASE' must be x.y or x.y.z"
+            exit 1
+          fi
+
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "title=$TITLE" >> $GITHUB_OUTPUT
+          echo "description=$DESCRIPTION" >> $GITHUB_OUTPUT
+          echo "Resolved version: $VERSION (base: $BASE)"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push server
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          # PRs only validate amd64 (no push); arm64 via QEMU runs on real publishes
+          platforms: ${{ github.event_name == 'pull_request' && 'linux/amd64' || 'linux/amd64,linux/arm64' }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ketbom/hytale-server:${{ steps.config.outputs.version }}
+            ketbom/hytale-server:latest
+          labels: |
+            org.opencontainers.image.title=${{ steps.config.outputs.title }}
+            org.opencontainers.image.description=${{ steps.config.outputs.description }}
+            org.opencontainers.image.version=${{ steps.config.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push panel
+        uses: docker/build-push-action@v5
+        with:
+          context: ./panel
+          # PRs only validate amd64 (no push); arm64 via QEMU runs on real publishes
+          platforms: ${{ github.event_name == 'pull_request' && 'linux/amd64' || 'linux/amd64,linux/arm64' }}
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ketbom/hytale-panel:${{ steps.config.outputs.version }}
+            ketbom/hytale-panel:latest
+          labels: |
+            org.opencontainers.image.title=Hytale Panel
+            org.opencontainers.image.description=Web panel for Hytale Server
+            org.opencontainers.image.version=${{ steps.config.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Update Docker Hub description (Server)
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ketbom/hytale-server
+          short-description: "Hytale dedicated server with optimized JVM settings"
+          readme-filepath: ./DOCKERHUB_SERVER.md
+
+      - name: Update Docker Hub description (Panel)
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ketbom/hytale-panel
+          short-description: "Web panel for managing Hytale dedicated servers"
+          readme-filepath: ./DOCKERHUB_PANEL.md
+
+      - name: Delete existing tag and release
+        if: github.event_name != 'pull_request'
+        run: |
+          VERSION="v${{ steps.config.outputs.version }}"
+          gh release delete "$VERSION" --yes 2>/dev/null || true
+          git push origin --delete "$VERSION" 2>/dev/null || true
+          git tag -d "$VERSION" 2>/dev/null || true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create Git Tag
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          VERSION="v${{ steps.config.outputs.version }}"
+          git tag -a "$VERSION" -m "Release $VERSION"
+          git push origin "$VERSION"
+
+      - name: Create GitHub Release
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v${{ steps.config.outputs.version }}
+          name: v${{ steps.config.outputs.version }}
+          body: |
+            ## HytalePanel v${{ steps.config.outputs.version }}
+
+            ### Quick Start
+            ```bash
+            mkdir hytale && cd hytale
+            curl -O https://raw.githubusercontent.com/${{ github.repository }}/main/docker-compose.yml
+            mkdir -p server data/universe data/mods data/logs data/config
+            # Add HytaleServer.jar and Assets.zip to ./server/
+            docker compose up -d
+            # Open http://localhost:3000
+            ```
+
+            ### Docker Images
+            - `ketbom/hytale-server:${{ steps.config.outputs.version }}`
+            - `ketbom/hytale-panel:${{ steps.config.outputs.version }}`
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

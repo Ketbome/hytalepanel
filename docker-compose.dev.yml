@@ -1,0 +1,35 @@
+# HytalePanel Development - hot reload enabled
+# Servers are created dynamically from the Dashboard
+#
+# WINDOWS USERS: ${PWD} doesn't work on Windows!
+#   Set HOST_DATA_PATH in your .env file with the full path:
+#   HOST_DATA_PATH=C:/Users/YourName/hytale/data
+services:
+  panel:
+    build:
+      context: ./panel
+      dockerfile: Dockerfile.dev
+    container_name: hytale-panel-dev
+    restart: unless-stopped
+    ports:
+      - "${PANEL_PORT:-3000}:3000"
+      - "5173:5173"
+    environment:
+      TZ: ${TZ:-UTC}
+      PANEL_PORT: 3000
+      PANEL_USER: ${PANEL_USER:-admin}
+      PANEL_PASS: ${PANEL_PASS:-admin}
+      JWT_SECRET: ${JWT_SECRET:-}
+      MODTALE_API_KEY: ${MODTALE_API_KEY:-}
+      CURSEFORGE_API_KEY: ${CURSEFORGE_API_KEY:-}
+      DISABLE_AUTH: ${DISABLE_AUTH:-false}
+      BASE_PATH: ${BASE_PATH:-}
+      # Must be absolute path - used for server container volumes
+      HOST_DATA_PATH: ${HOST_DATA_PATH:-${PWD}/data}
+    volumes:
+      - ./panel/backend/src:/app/backend/src
+      - ./panel/frontend/src:/app/frontend/src
+      - ./panel/frontend/public:/app/frontend/public
+      - ./panel/tsconfig.base.json:/app/tsconfig.base.json
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${HOST_DATA_PATH:-${PWD}/data}:/opt/hytale-panel/data

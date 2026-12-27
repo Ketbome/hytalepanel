@@ -1,0 +1,27 @@
+#!/bin/sh
+
+echo "🔍 Running pre-commit checks..."
+
+# Backend lint auto-fix
+echo "\n📦 Backend: Auto-fixing lint..."
+cd panel/backend
+pnpm lint:fix
+git add -u
+
+pnpm lint || {
+  echo "❌ Backend lint errors found that cannot be auto-fixed"
+  exit 1
+}
+
+# Frontend lint auto-fix
+echo "\n🎨 Frontend: Auto-fixing lint..."
+cd ../frontend
+pnpm lint:fix
+git add -u
+
+pnpm lint || {
+  echo "❌ Frontend lint errors found that cannot be auto-fixed"
+  exit 1
+}
+
+echo "\n✅ Pre-commit checks passed!"

@@ -1,0 +1,40 @@
+# Server files (large, don't version)
+server/HytaleServer.jar
+server/Assets.zip
+server/*.aot
+server/
+dist/
+.agents/
+.claude/
+
+# Server data
+data/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+**/coverage/
+
+.env
+
+docker-compose.override.yml
+
+**/public-dist
+
+.pnpm-store
+
+**/servers
