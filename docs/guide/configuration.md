@@ -21,7 +21,7 @@ All configuration is done through environment variables in your `.env` file.
 SERVER_EXTRA_ARGS=--transport <transport>
 ```
 
-Since Update 8 the server uses the quiche transport by default (see [ARM64 Support](./arm64#network-transport) for the netty fallback). Check the official Hytale server manual for the accepted values.
+Since Update 8 the server uses the quiche transport by default (see [ARM64 Support](./arm64#network-transport)); netty is deprecated and will be removed in 0.9.0. Check the official Hytale server manual for the accepted values.
 
 ## Release Channels
 

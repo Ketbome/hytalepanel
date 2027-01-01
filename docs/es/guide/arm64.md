@@ -12,7 +12,7 @@ El servidor de Hytale (Java) funciona nativamente en ARM64 sin problemas.
 
 ## Transporte de Red (Update 8+) {#network-transport}
 
-Desde Update 8 el servidor usa por defecto el transporte **quiche**. No existe librería nativa de quiche para Linux ARM64, así que en ARM64 el servidor recurre a **netty** y muestra un aviso al arrancar. Es esperado e inofensivo: el servidor funciona con normalidad sobre netty. El transporte se puede fijar explícitamente con el argumento `--transport` (consulta [Argumentos del Servidor](./configuration#server-arguments)).
+Desde Update 8 el servidor usa por defecto el transporte **quiche**. Linux ARM64 está soportado a partir de 0.8.2; las versiones 0.8.x anteriores fallan al cargar mundos en ARM64, así que actualiza a 0.8.2 o posterior. El transporte antiguo **netty** está obsoleto y se eliminará en 0.9.0. El transporte se puede fijar explícitamente con el argumento `--transport` (consulta [Argumentos del Servidor](./configuration#server-arguments)).
 
 ## Instalación en ARM64
 

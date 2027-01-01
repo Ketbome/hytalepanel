@@ -21,7 +21,7 @@ Toda la configuración se realiza mediante variables de entorno en tu archivo `.
 SERVER_EXTRA_ARGS=--transport <transporte>
 ```
 
-Desde Update 8 el servidor usa el transporte quiche por defecto (consulta [Soporte ARM64](./arm64#network-transport) para el fallback a netty). Revisa el manual oficial del servidor de Hytale para ver los valores aceptados.
+Desde Update 8 el servidor usa el transporte quiche por defecto (consulta [Soporte ARM64](./arm64#network-transport)); netty está obsoleto y se eliminará en 0.9.0. Revisa el manual oficial del servidor de Hytale para ver los valores aceptados.
 
 ## Canales de Release
 
