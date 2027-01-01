@@ -18,9 +18,9 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@eslint/js": "^10.0.1",
-    "concurrently": "^10.0.6",
-    "eslint": "^10.13.0",
-    "eslint-plugin-svelte": "^3.23.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "^17.15.1",
     "svelte": "^5.63.0",
