@@ -64,7 +64,7 @@ setup_machine_id() {
     
     # 3. Generate new machine-id (consistent format)
     echo "[HYTALE] ⚠ Generating NEW machine-id (auth data will be fresh)"
-    NEW_ID=$(cat /proc/sys/kernel/random/uuid | tr -d '-\n\r\t ' | head -c 32 | tr '[:upper:]' '[:lower:]')
+    NEW_ID=$(cat /proc/sys/kernel/random/uuid | tr -d -- '-\n\r\t ' | head -c 32 | tr '[:upper:]' '[:lower:]')
     
     if validate_machine_id "$NEW_ID"; then
         echo "[HYTALE] ✓ Generated machine-id: $NEW_ID"
