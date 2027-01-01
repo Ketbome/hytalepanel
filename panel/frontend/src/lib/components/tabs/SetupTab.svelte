@@ -247,12 +247,16 @@ $effect(() => {
       <SegmentedProgress value={$downloadProgress.percentage} label={$_('downloadProgress')} />
       <ol class="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
         {#each STEPS as step}
-          {@const state = stepState(step, $downloadProgress.step)}
+          {const state = $derived(stepState(step, $downloadProgress.step))}
           <li
-            class="flex items-center gap-1.5"
-            class:text-positive={state === 'done'}
-            class:text-accent={state === 'active'}
-            class:text-fg-3={state === 'todo'}
+            class={[
+              'flex items-center gap-1.5',
+              {
+                'text-positive': state === 'done',
+                'text-accent': state === 'active',
+                'text-fg-3': state === 'todo'
+              }
+            ]}
             aria-current={state === 'active' ? 'step' : undefined}
           >
             {#if state === 'done'}
@@ -284,7 +288,7 @@ $effect(() => {
             {:else if $updateInfo.updateAvailable === false}
               <Tag kind="positive">{$_('upToDate')}</Tag>
             {/if}
-            <span class="font-mono text-[13px]" class:text-fg-3={!$updateInfo.latestVersion}>{$updateInfo.latestVersion ?? '—'}</span>
+            <span class={['font-mono text-[13px]', { 'text-fg-3': !$updateInfo.latestVersion }]}>{$updateInfo.latestVersion ?? '—'}</span>
           </dd>
         </div>
         <div>

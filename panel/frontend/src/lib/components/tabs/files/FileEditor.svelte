@@ -62,11 +62,15 @@ function handleEditorKeydown(e: KeyboardEvent): void {
 
   {#snippet footerStart()}
     <span
-      class="text-[13px]"
-      class:text-fg-3={$editorState.statusClass === '' || $editorState.statusClass === 'ready'}
-      class:text-fg-2={saving}
-      class:text-positive={$editorState.statusClass === 'saved'}
-      class:text-negative={$editorState.statusClass === 'error'}
+      class={[
+        'text-[13px]',
+        {
+          'text-fg-3': $editorState.statusClass === '' || $editorState.statusClass === 'ready',
+          'text-fg-2': saving,
+          'text-positive': $editorState.statusClass === 'saved',
+          'text-negative': $editorState.statusClass === 'error'
+        }
+      ]}
       aria-live="polite"
     >
       {loading ? '' : $editorState.status === 'ready' ? $_('saveShortcut') : $editorState.status}

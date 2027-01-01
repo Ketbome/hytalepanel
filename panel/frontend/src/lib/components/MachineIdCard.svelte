@@ -101,7 +101,7 @@ $effect(() => {
       aria-controls="{uid}-content"
       onclick={() => (isExpanded = !isExpanded)}
     >
-      <span class="hp-chevron flex text-fg-3" class:open={isExpanded}><Icon name="chevron-right" /></span>
+      <span class={['hp-chevron flex text-fg-3', { open: isExpanded }]}><Icon name="chevron-right" /></span>
       <span class="truncate">{$_('machineIdTitle')}</span>
       {#if checking}
         <BlockLoader />
@@ -122,7 +122,7 @@ $effect(() => {
     />
   </div>
 
-  <div id="{uid}-content" class="hp-disclosure" class:open={isExpanded} inert={!isExpanded}>
+  <div id="{uid}-content" class={['hp-disclosure', { open: isExpanded }]} inert={!isExpanded}>
     <div class="overflow-hidden">
       <div class="flex flex-col gap-3 pb-4 pl-6">
         {#if error}
@@ -133,7 +133,7 @@ $effect(() => {
           <dl class="hp-kv">
             <div>
               <dt>{$_('status')}</dt>
-              <dd class="text-[13px]" class:text-positive={status.valid} class:text-warning={!status.valid}>
+              <dd class={['text-[13px]', { 'text-positive': status.valid, 'text-warning': !status.valid }]}>
                 {status.valid ? $_('machineIdValid') : $_('machineIdInvalid')}
               </dd>
             </div>

@@ -66,10 +66,14 @@ function handleKeydown(e: KeyboardEvent): void {
     </section>
 
     <aside
-      class="hp-pane flex min-h-0 flex-col border border-line bg-surface"
-      class:hp-drawer={consoleOnly}
-      class:open={drawerOpen}
-      class:rounded-md={!consoleOnly}
+      class={[
+        'hp-pane flex min-h-0 flex-col border border-line bg-surface',
+        {
+          'hp-drawer': consoleOnly,
+          open: drawerOpen,
+          'rounded-md': !consoleOnly
+        }
+      ]}
       aria-label={$_('serverTools')}
       hidden={phone && phoneView !== 'tools'}
       inert={consoleOnly && !drawerOpen}

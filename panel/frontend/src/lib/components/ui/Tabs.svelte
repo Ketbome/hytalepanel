@@ -82,8 +82,7 @@ function handleKeydown(e: KeyboardEvent): void {
     </button>
   {/each}
   <span
-    class="hp-tab-indicator pointer-events-none absolute bottom-0 left-0 h-0.5 w-px bg-accent"
-    class:ready
+    class={['hp-tab-indicator pointer-events-none absolute bottom-0 left-0 h-0.5 w-px bg-accent', { ready }]}
     style="transform: translateX({indicator.x}px) scaleX({indicator.w})"
     aria-hidden="true"
   ></span>

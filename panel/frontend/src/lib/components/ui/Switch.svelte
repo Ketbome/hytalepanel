@@ -17,8 +17,7 @@ const { checked, label, disabled = false, title, onchange }: Props = $props();
   aria-label={label}
   {title}
   {disabled}
-  class="hp-switch relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-xs"
-  class:on={checked}
+  class={['hp-switch relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-xs', { on: checked }]}
   onclick={() => onchange(!checked)}
 >
   <span class="hp-thumb h-3.5 w-3.5"></span>

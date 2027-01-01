@@ -396,12 +396,16 @@ $effect(() => {
 
       {#each filteredLogs as log}
         <div
-          class="hp-line"
-          class:text-fg-1={log.type === '' || log.type === 'auth'}
-          class:text-fg-2={log.type === 'info'}
-          class:text-warning={log.type === 'warn'}
-          class:hp-error={log.type === 'error'}
-          class:text-accent={log.type === 'cmd'}
+          class={[
+            'hp-line',
+            {
+              'text-fg-1': log.type === '' || log.type === 'auth',
+              'text-fg-2': log.type === 'info',
+              'text-warning': log.type === 'warn',
+              'hp-error': log.type === 'error',
+              'text-accent': log.type === 'cmd'
+            }
+          ]}
         >
           <span class="text-fg-3 select-none" title={log.timestamp}>{shortTime(log.timestamp)}</span>
           <span class="min-w-0">
@@ -471,8 +475,12 @@ $effect(() => {
               id="cmd-opt-{i}"
               role="option"
               aria-selected={i === selectedIndex}
-              class="flex h-8 cursor-pointer items-center justify-between gap-4 rounded-sm px-2"
-              class:bg-raised={i === selectedIndex}
+              class={[
+                'flex h-8 cursor-pointer items-center justify-between gap-4 rounded-sm px-2',
+                {
+                  'bg-raised': i === selectedIndex
+                }
+              ]}
               onmousedown={() => selectSuggestion(suggestion)}
             >
               <span class="truncate font-mono text-[13px] text-fg-1"

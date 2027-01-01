@@ -38,7 +38,7 @@ const hintId = $derived(hint ? `${id ?? uid}-hint` : undefined);
     class="hp-box mt-0.5 h-4 w-4 shrink-0 rounded-xs"
   />
   <span class="flex flex-col gap-1 min-w-0">
-    <span class="text-sm" class:text-fg-1={!disabled} class:text-fg-2={disabled}>{@render children?.()}</span>
+    <span class={['text-sm', { 'text-fg-1': !disabled, 'text-fg-2': disabled }]}>{@render children?.()}</span>
     {#if hint}<span id={hintId} class="text-xs text-fg-3">{hint}</span>{/if}
   </span>
 </label>
