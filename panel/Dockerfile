@@ -1,5 +1,5 @@
 # Production Dockerfile with pnpm
-FROM node:24.22.1-alpine3.24 AS base
+FROM node:26.15.1-alpine3.24 AS base
 RUN npm install -g pnpm@11.28.6
 WORKDIR /app
 
@@ -28,7 +28,7 @@ COPY backend/package.json backend/pnpm-lock.yaml* backend/pnpm-workspace.yaml ./
 RUN pnpm install --prod
 
 # Final production image
-FROM node:24.22.1-alpine3.24
+FROM node:26.15.1-alpine3.24
 WORKDIR /app
 
 # Install docker CLI and tzdata for timezone support
