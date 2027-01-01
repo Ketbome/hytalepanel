@@ -17,6 +17,9 @@ RUN curl -L -o /tmp/hytale-downloader.zip https://downloader.hytale.com/hytale-d
     chmod +x /usr/local/bin/hytale-downloader && \
     rm -rf /tmp/hytale-downloader.zip /tmp/downloader
 
+# Java 27 for servers that need it (Hytale Update 9+); entrypoint.sh picks the version
+COPY --from=eclipse-temurin:27-jre /opt/java/openjdk /opt/java/27
+
 # Non-root user
 RUN groupadd -f hytale && useradd -g hytale -m hytale || true
 

@@ -130,6 +130,13 @@ if [ ! -f "HytaleServer.jar" ] || [ ! -f "Assets.zip" ]; then
     done
 fi
 
+# Use Java 27 if the jar was built for a newer Java than the default one
+if gosu hytale java --dry-run -jar HytaleServer.jar 2>&1 | grep -q UnsupportedClassVersionError; then
+    export JAVA_HOME=/opt/java/27
+    export PATH="$JAVA_HOME/bin:$PATH"
+    echo "[HYTALE] Server requires a newer Java, using Java 27"
+fi
+
 echo "[HYTALE] Starting server (RAM: ${JAVA_XMS}-${JAVA_XMX}, Port: ${BIND_PORT}/udp)"
 
 # JVM flags
@@ -138,7 +145,6 @@ JAVA_FLAGS="-Xms${JAVA_XMS} -Xmx${JAVA_XMX}"
 if [ "$USE_G1GC" = "true" ]; then
     JAVA_FLAGS="$JAVA_FLAGS \
         -XX:+UseG1GC \
-        -XX:+ParallelRefProcEnabled \
         -XX:MaxGCPauseMillis=${MAX_GC_PAUSE_MILLIS:-200} \
         -XX:+UnlockExperimentalVMOptions \
         -XX:+DisableExplicitGC \
