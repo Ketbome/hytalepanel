@@ -198,6 +198,9 @@ docker compose down
 # Оновити до останньої версії
 docker compose pull && docker compose up -d
 
+# Оновити образ ігрового сервера, потім зупинити й запустити кожен сервер у панелі
+docker pull ketbom/hytale-server:latest
+
 # Резервне копіювання всіх серверів
 tar -czvf backup-$(date +%Y%m%d).tar.gz data/
 ```
