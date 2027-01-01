@@ -164,10 +164,10 @@ async function handleSubmit(e: SubmitEvent): Promise<void> {
         aria-controls="compose-preview"
         onclick={() => (showAdvanced = !showAdvanced)}
       >
-        <span class="hp-chevron flex text-fg-3" class:open={showAdvanced}><Icon name="chevron-right" /></span>
+        <span class={['hp-chevron flex text-fg-3', { open: showAdvanced }]}><Icon name="chevron-right" /></span>
         {$_('composePreview')}
       </button>
-      <div id="compose-preview" class="hp-disclosure" class:open={showAdvanced} inert={!showAdvanced}>
+      <div id="compose-preview" class={['hp-disclosure', { open: showAdvanced }]} inert={!showAdvanced}>
         <div class="overflow-hidden">
           <div class="relative mt-2">
             <pre class="overflow-x-auto rounded-md border border-line bg-sunken p-3 pr-12 font-mono text-xs leading-4 text-fg-1">{dockerComposePreview}</pre>

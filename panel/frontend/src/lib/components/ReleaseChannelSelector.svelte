@@ -115,14 +115,13 @@ function handleKeydown(e: KeyboardEvent): void {
       onkeydown={handleKeydown}
     >
       {#each channels as channel (channel.id)}
-        {@const selected = selectedChannel === channel.id}
+        {const selected = $derived(selectedChannel === channel.id)}
         <button
           type="button"
           role="radio"
           aria-checked={selected}
           tabindex={selected ? 0 : -1}
-          class="hp-channel flex min-h-10 items-start gap-3 rounded-md px-3 py-2.5 text-left"
-          class:selected
+          class={['hp-channel flex min-h-10 items-start gap-3 rounded-md px-3 py-2.5 text-left', { selected }]}
           onclick={() => handleChannelChange(channel.id)}
           disabled={!channel.available || disabled}
           title={disabled ? $_('stopServerToEdit') : undefined}

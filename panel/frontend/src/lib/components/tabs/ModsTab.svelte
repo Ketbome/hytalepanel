@@ -55,10 +55,14 @@ function providerTitle(name: string, status: ApiStatus): string {
 {#snippet provider(name: string, status: ApiStatus)}
   <span class="flex items-center gap-1.5 text-[13px] text-fg-2" title={providerTitle(name, status)}>
     <span
-      class="h-1.5 w-1.5 shrink-0"
-      class:bg-positive={status.valid}
-      class:bg-negative={status.configured && !status.valid}
-      class:hp-hollow={!status.configured}
+      class={[
+        'h-1.5 w-1.5 shrink-0',
+        {
+          'bg-positive': status.valid,
+          'bg-negative': status.configured && !status.valid,
+          'hp-hollow': !status.configured
+        }
+      ]}
       aria-hidden="true"
     ></span>
     {name}

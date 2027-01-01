@@ -5,12 +5,16 @@ const { status }: { status: UiStatus } = $props();
 </script>
 
 <span
-  class="relative inline-block w-2 h-2 shrink-0"
-  class:bg-positive={status === 'online'}
-  class:bg-warning={status === 'starting' || status === 'stopping'}
-  class:hp-status-blink={status === 'starting' || status === 'stopping'}
-  class:offline={status === 'offline'}
-  class:unknown={status === 'unknown'}
+  class={[
+    'relative inline-block w-2 h-2 shrink-0',
+    {
+      'bg-positive': status === 'online',
+      'bg-warning': status === 'starting' || status === 'stopping',
+      'hp-status-blink': status === 'starting' || status === 'stopping',
+      offline: status === 'offline',
+      unknown: status === 'unknown'
+    }
+  ]}
   aria-hidden="true"
 ></span>
 

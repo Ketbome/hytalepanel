@@ -37,9 +37,13 @@ let {
     bind:this={ref}
     bind:value
     aria-invalid={invalid ? 'true' : undefined}
-    class="hp-input w-full min-w-0 rounded-xs px-2.5 text-fg-1 {size === 'lg' ? 'h-10' : 'h-8'} {mono ? 'font-mono text-[13px]' : 'text-sm'} {inputClass}"
-    class:pl-8={leading}
-    class:pr-12={suffix}
+    class={[
+      `hp-input w-full min-w-0 rounded-xs px-2.5 text-fg-1 ${size === 'lg' ? 'h-10' : 'h-8'} ${mono ? 'font-mono text-[13px]' : 'text-sm'} ${inputClass}`,
+      {
+        'pl-8': leading,
+        'pr-12': suffix
+      }
+    ]}
     {...rest}
   />
   {#if suffix}

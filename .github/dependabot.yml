@@ -2,7 +2,11 @@ version: 2
 updates:
   # Node.js dependencies
   - package-ecosystem: "npm"
-    directory: "/panel"
+    directories:
+      - "/panel"
+      - "/panel/backend"
+      - "/panel/frontend"
+      - "/docs"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

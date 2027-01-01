@@ -13,20 +13,20 @@
     "lint:fix": "pnpm exec biome check --write src/"
   },
   "dependencies": {
-    "@animateicons/vanilla": "^0.1.0",
+    "@animateicons/vanilla": "^0.2.1",
     "socket.io-client": "^4.8.4",
     "svelte-i18n": "^4.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.2",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tsconfig/svelte": "^5.0.8",
-    "knip": "^6.42.1",
-    "svelte": "^5.57.2",
-    "svelte-check": "^4.7.7",
-    "tailwindcss": "^4.3.3",
+    "@biomejs/biome": "^2.6.12",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tsconfig/svelte": "^5.0.9",
+    "knip": "^6.59.0",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "vite": "^8.4.6"
   }
 }

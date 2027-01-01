@@ -162,7 +162,7 @@ $effect(() => {
         {:else if entry.kind === 'label'}
           <div class="px-2 pt-1.5 pb-1 text-xs text-fg-3" role="presentation">{entry.label}</div>
         {:else}
-          {@const role = entry.checked !== undefined ? 'menuitemradio' : 'menuitem'}
+          {const role = $derived(entry.checked !== undefined ? 'menuitemradio' : 'menuitem')}
           {#if entry.href}
             <a
               href={entry.href}
@@ -178,8 +178,7 @@ $effect(() => {
           {:else}
             <button
               type="button"
-              class="hp-item"
-              class:danger={entry.danger}
+              class={['hp-item', { danger: entry.danger }]}
               {role}
               aria-checked={entry.checked}
               aria-disabled={entry.disabled ? 'true' : undefined}

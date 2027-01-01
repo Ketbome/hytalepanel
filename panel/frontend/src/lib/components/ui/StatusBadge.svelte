@@ -17,11 +17,15 @@ const labelKey: Record<UiStatus, string> = {
 <span class="inline-flex items-center gap-2 whitespace-nowrap" aria-live={live ? 'polite' : undefined}>
   <StatusSquare {status} />
   <span
-    class="text-[13px] leading-[18px] font-medium"
-    class:text-positive={status === 'online'}
-    class:text-fg-2={status === 'offline'}
-    class:text-warning={status === 'starting' || status === 'stopping'}
-    class:text-fg-3={status === 'unknown'}
+    class={[
+      'text-[13px] leading-[18px] font-medium',
+      {
+        'text-positive': status === 'online',
+        'text-fg-2': status === 'offline',
+        'text-warning': status === 'starting' || status === 'stopping',
+        'text-fg-3': status === 'unknown'
+      }
+    ]}
   >
     {$_(labelKey[status])}
   </span>
